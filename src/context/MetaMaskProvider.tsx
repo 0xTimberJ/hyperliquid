@@ -1,17 +1,14 @@
 "use client";
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 export const AddressContext = createContext<any>(null);
 export const AddressProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [addresses, setAddresses] = useState<string[]>([]);
     const [balances, setBalances] = useState<any>(null);
     const [error, setError] = useState<any>(null);
-    const [volumeOverAll, setVolumeOverAll] = useState<any>(null);
     const value = {
         addresses,
         balances,
         error,
-        volumeOverAll,
-        setVolumeOverAll,
         setBalances,
         setError,
         setAddresses
